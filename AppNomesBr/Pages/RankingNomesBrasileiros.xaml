@@ -1,0 +1,54 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppNomesBr.RankingNomesBrasileiros"
+             Title="Top 20 Nomes BR">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Top 20 Nomes do Brasil"
+                   FontSize="22"
+                   HorizontalOptions="Center" />
+
+            <!-- Campo para Cidade -->
+            <Entry x:Name="CidadeEntry"
+                   Placeholder="Digite o nome da cidade/município"
+                   FontSize="16"/>
+
+            <!-- Campo para Sexo -->
+            <Picker x:Name="SexoPicker"
+                    Title="Selecione o sexo"
+                    FontSize="16">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Masculino</x:String>
+                        <x:String>Feminino</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <!-- Botão Atualizar -->
+            <Button Text="Atualizar Listagem"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    Clicked="Atualizar_Clicked"/>
+
+            <!-- Listagem dos nomes -->
+            <CollectionView x:Name="ListaNomes" Margin="0,20,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#ccc" CornerRadius="10" Padding="10" Margin="5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Nome}" FontSize="18" />
+                                <Label Text="{Binding Quantidade}" FontSize="14" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

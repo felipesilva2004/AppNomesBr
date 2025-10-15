@@ -1,0 +1,42 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppNomesBr.NovaConsultaNome"
+             Title="Meu Ranking">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Consulta de Nome"
+               FontSize="22"
+               HorizontalOptions="Center"/>
+
+        <!-- Campo para nome -->
+        <Entry x:Name="NomeEntry" Placeholder="Digite o nome" FontSize="16"/>
+
+        <!-- Campo para seleção de sexo -->
+        <Picker x:Name="SexoPicker"
+                Title="Selecione o sexo"
+                FontSize="16">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Masculino</x:String>
+                    <x:String>Feminino</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+
+        <Button Text="Consultar" 
+                BackgroundColor="#0078D7"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                Clicked="Consultar_Clicked"/>
+
+        <Frame BorderColor="#ccc" CornerRadius="10" Padding="10" Margin="10">
+            <Label x:Name="ResultadoLabel"
+                   Text="Resultado aparecerá aqui"
+                   FontSize="16"
+                   TextColor="Gray"/>
+        </Frame>
+
+    </VerticalStackLayout>
+</ContentPage>
